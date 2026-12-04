@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172554">
+  <meta name="description" content="Jogo educativo de Matemática para aprender conversão de medidas de comprimento no 6º ano.">
+  <title>A Grande Aventura das Medidas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Página inicial"><span class="brand-icon">📏</span><span>AVENTURA<span class="brand-small"> DAS MEDIDAS</span></span></a>
+      <div class="top-stats"><span class="stat-pill">🪙 <b id="coinCount">0</b></span><span class="stat-pill">⭐ <b id="xpCount">0</b> XP</span></div>
+    </header>
+
+    <section id="homeScreen" class="screen home-screen">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">JOGO EDUCATIVO • MATEMÁTICA • 6º ANO</div>
+          <h1>A GRANDE<br><span>AVENTURA</span><br>DAS MEDIDAS</h1>
+          <p class="hero-lead">Um mapa misterioso, sete reinos e muitos desafios! Use seus conhecimentos para ajudar Léo a recuperar a Régua Mágica.</p>
+          <div class="hero-actions"><button class="btn btn-primary" id="startButton">COMEÇAR A AVENTURA <span>➜</span></button><button class="btn btn-ghost" id="howButton">Como jogar?</button></div>
+          <div class="hero-tags"><span>🎮 7 etapas</span><span>🧠 Aprenda jogando</span><span>🏆 Conquiste medalhas</span></div>
+        </div>
+        <div class="hero-art" aria-label="Ilustração de um explorador em um mundo de medidas">
+          <div class="sun"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
+          <div class="mountain mountain-back"></div><div class="mountain mountain-front"></div>
+          <div class="castle">🏰</div><div class="tree tree-one">🌲</div><div class="tree tree-two">🌳</div>
+          <div class="explorer">🧑‍🚀</div><div class="ruler-art">📏</div><div class="floating-star star-one">✦</div><div class="floating-star star-two">✧</div>
+          <div class="art-caption">O mapa dos 7 reinos</div>
+        </div>
+      </div>
+      <div class="home-bottom">
+        <article class="mini-card"><span>🗺️</span><div><b>Explore</b><small>Viaje por lugares incríveis.</small></div></article>
+        <article class="mini-card"><span>📐</span><div><b>Converta</b><small>Aprenda km, m, cm e mm.</small></div></article>
+        <article class="mini-card"><span>🏅</span><div><b>Conquiste</b><small>Ganhe moedas e medalhas.</small></div></article>
+      </div>
+    </section>
+
+    <section id="howScreen" class="screen info-screen hidden">
+      <button class="back-link" id="backHome">← Voltar</button>
+      <div class="section-heading"><div class="eyebrow">GUIA DO AVENTUREIRO</div><h2>Como jogar?</h2><p>Leia as dicas antes de partir para a missão.</p></div>
+      <div class="guide-grid">
+        <article class="guide-card"><span>1️⃣</span><h3>Escolha uma missão</h3><p>Complete os desafios de cada reino para abrir o caminho seguinte.</p></article>
+        <article class="guide-card"><span>2️⃣</span><h3>Observe a escada</h3><p>Para a direita, multiplique por 10 a cada casa. Para a esquerda, divida por 10 a cada casa.</p></article>
+        <article class="guide-card"><span>3️⃣</span><h3>Aprenda com as dicas</h3><p>Depois de responder, leia a explicação para entender o cálculo.</p></article>
+        <article class="guide-card"><span>4️⃣</span><h3>Ganhe recompensas</h3><p>Respostas corretas dão moedas e XP. Tente conquistar todas as estrelas!</p></article>
+      </div>
+      <div class="ladder-box"><h3>🪜 A escada das medidas</h3><p>Unidades maiores ficam à esquerda; unidades menores ficam à direita.</p><div class="ladder" aria-label="km, hm, dam, m, dm, cm, mm"><span>km</span><span>hm</span><span>dam</span><span class="meter">m</span><span>dm</span><span>cm</span><span>mm</span></div><div class="ladder-arrows"><span>← dividir por 10 a cada casa</span><span>multiplicar por 10 a cada casa →</span></div></div>
+      <button class="btn btn-primary" id="playFromGuide">ENTENDI! VAMOS JOGAR ➜</button>
+    </section>
+
+    <section id="mapScreen" class="screen map-screen hidden">
+      <div class="section-heading map-heading"><div><div class="eyebrow">SEU MAPA DE MISSÕES</div><h2>Escolha seu próximo reino</h2><p>Complete cada etapa para desbloquear a próxima.</p></div><div class="map-progress"><b id="mapProgress">0/7</b><small>reinos concluídos</small></div></div>
+      <div class="map-banner"><span class="map-banner-icon">🧭</span><div><b>A missão de Léo</b><p>A Régua Mágica perdeu seus poderes. Resolva os desafios e reúna os fragmentos para restaurá-la!</p></div><span class="map-banner-character">🧑‍🚀</span></div>
+      <div id="realmGrid" class="realm-grid"></div>
+      <button class="btn btn-ghost" id="resetButton">↻ Reiniciar progresso</button>
+    </section>
+
+    <section id="gameScreen" class="screen game-screen hidden">
+      <div class="game-top"><button class="back-link" id="backMap">← Mapa</button><div class="game-top-stats"><span>🪙 <b id="gameCoins">0</b></span><span>⭐ <b id="gameXP">0</b> XP</span></div></div>
+      <div class="mission-banner" id="missionBanner"><div class="mission-emoji" id="missionEmoji">🌳</div><div><div class="eyebrow" id="missionNumber">REINO 1</div><h2 id="missionTitle">Floresta dos Centímetros</h2><p id="missionStory">Uma aventura começa...</p></div></div>
+      <div class="question-progress"><span id="questionCounter">DESAFIO 1 DE 3</span><div class="progress-track"><div id="questionProgressFill"></div></div></div>
+      <article class="question-card">
+        <div class="question-visual" id="questionVisual">📏</div>
+        <div class="question-label">DESAFIO DO REINO</div>
+        <h3 id="questionText">Quanto é...</h3>
+        <div id="questionHint" class="question-hint"></div>
+        <div id="answerArea" class="answer-grid"></div>
+        <div id="feedbackBox" class="feedback hidden" aria-live="polite"></div>
+        <button id="nextQuestion" class="btn btn-primary next-btn hidden">PRÓXIMO DESAFIO ➜</button>
+      </article>
+      <div class="quick-ladder"><b>🪜 Lembrete da escada:</b><div class="ladder compact"><span>km</span><span>hm</span><span>dam</span><span class="meter">m</span><span>dm</span><span>cm</span><span>mm</span></div><small>Direita: ×10 por casa • Esquerda: ÷10 por casa</small></div>
+    </section>
+
+    <section id="resultScreen" class="screen result-screen hidden">
+      <div class="result-art" id="resultArt">🏆</div><div class="eyebrow">MISSÃO CONCLUÍDA</div><h2 id="resultTitle">Reino conquistado!</h2><p id="resultText">Você conseguiu!</p>
+      <div class="result-stats"><div><b id="resultCorrect">0/3</b><small>acertos</small></div><div><b id="resultCoins">0</b><small>moedas ganhas</small></div><div><b id="resultXP">0</b><small>XP ganhos</small></div></div>
+      <div class="fragment-box"><span>💎</span><div><b id="fragmentTitle">Fragmento da Régua</b><small>Mais um pedaço da Régua Mágica foi recuperado!</small></div></div>
+      <div class="result-actions"><button class="btn btn-primary" id="continueButton">VOLTAR AO MAPA ➜</button><button class="btn btn-ghost" id="retryButton">↻ Jogar esta fase novamente</button></div>
+    </section>
+
+    <section id="finalScreen" class="screen final-screen hidden">
+      <div class="final-confetti">🎉 ✨ 🏆 ✨ 🎉</div><div class="eyebrow">VOCÊ CONSEGUIU!</div><h2>A RÉGUA MÁGICA<br><span>FOI RESTAURADA!</span></h2><div class="final-hero">🧑‍🚀 🪄 📏</div><p>Você percorreu os sete reinos, resolveu os desafios e mostrou que é um verdadeiro mestre das medidas de comprimento!</p>
+      <div class="final-score"><b id="finalXP">0 XP</b><small>experiência conquistada</small></div><button class="btn btn-primary" id="playAgain">JOGAR NOVAMENTE ↻</button>
+    </section>
+    <footer class="footer">A Grande Aventura das Medidas • Matemática – 6º ano</footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
